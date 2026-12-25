@@ -30,7 +30,7 @@ res["spread_pb"] = (res["tir"] - res["tesoro"]) * 100
 archivo = RAIZ / "data" / "montos.csv"
 if archivo.exists():
     montos = pd.read_csv(archivo).set_index("bono")["monto"]
-    res["vm"] = res["bono"].map(montos) * res["paridad"] / 100
+    res["vm"] = res["bono"].map(montos) * res["precio"] / 100
     assert res["vm"].notna().all(), "Falta el monto de algún bono"
     metodo = "valor de mercado"
 else:
